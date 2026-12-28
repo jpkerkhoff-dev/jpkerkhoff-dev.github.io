@@ -35,36 +35,65 @@ layout: default
   <section class="section" id="approach">
     <div class="section-label">// how I build</div>
     <div class="approach-grid">
-      <div class="approach-item">
-        <div class="approach-num">01</div>
-        <h3>Rules live on the server</h3>
-        <p>The client sends choices and the API returns results. Business logic sits in plain classes with no database access, so it is easy to read and easy to test.</p>
+      <div class="approach-box">
+        <div class="approach-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><line x1="7" y1="7.5" x2="7.01" y2="7.5"/><line x1="7" y1="16.5" x2="7.01" y2="16.5"/></svg>
+        </div>
+        <div>
+          <h3>Logic on the server</h3>
+          <p>Prices, totals and rules are calculated by the API, in small classes I can test on their own.</p>
+        </div>
       </div>
-      <div class="approach-item">
-        <div class="approach-num">02</div>
-        <h3>Data you can trust later</h3>
-        <p>Records that matter, such as a sent quote, are frozen when they are created. Changing the catalog tomorrow never rewrites what a customer saw yesterday.</p>
+      <div class="approach-box">
+        <div class="approach-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div>
+          <h3>Secure by default</h3>
+          <p>Every route is private until I open it on purpose, and a test guards that list.</p>
+        </div>
       </div>
-      <div class="approach-item">
-        <div class="approach-num">03</div>
-        <h3>Secure by default</h3>
-        <p>Every endpoint requires login unless explicitly opened, and a test fails if that list changes. Lockout, rate limiting, token revocation and CSP come standard.</p>
+      <div class="approach-box">
+        <div class="approach-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+        </div>
+        <div>
+          <h3>Tested on every push</h3>
+          <p>Unit and integration tests run in CI next to the lint and the Docker build.</p>
+        </div>
       </div>
-      <div class="approach-item">
-        <div class="approach-num">04</div>
-        <h3>Ship it as one piece</h3>
-        <p>One Docker image, CI on every push, and schema migrations that are reviewed against a separate database branch before they ever reach production.</p>
+      <div class="approach-box">
+        <div class="approach-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><polyline points="3 8 12 13 21 8"/><line x1="12" y1="13" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <h3>Simple to ship</h3>
+          <p>One Docker image and one address. Database changes are tried on a copy before production.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- PROJECTS -->
   <section class="section" id="projects">
-    <div class="section-label">// projects</div>
-    <div class="projects-grid">
-      {% for project in site.data.projects %}
-        {% include project-card.html project=project %}
-      {% endfor %}
+    <div class="section-head">
+      <div class="section-label">// projects</div>
+      <div class="carousel-nav">
+        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="carousel-btn" data-carousel-next aria-label="Next project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="carousel" data-carousel>
+      <div class="carousel-track" tabindex="0" aria-label="Projects">
+        {% for project in site.data.projects %}
+          {% include project-card.html project=project idx=forloop.index %}
+        {% endfor %}
+      </div>
+      <div class="carousel-dots" role="group" aria-label="Choose a project"></div>
     </div>
   </section>
 

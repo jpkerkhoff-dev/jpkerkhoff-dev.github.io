@@ -1,50 +1,65 @@
-# Each entry appears as a card on the homepage.
-# status: "complete" | "in-progress" | "archived"
-# icon:   "web" | "terminal" | "game" | "chip"
-# featured: true  -> full-width card; "highlights" are shown only on featured cards
-# demo:   optional link to a live deployment
+# Each entry appears as a card in the projects carousel.
+# status:     "complete" | "in-progress" | "archived"
+# icon:       "web" | "terminal" | "game" | "chip"
+# featured:   true -> "featured" badge
+# summary:    short text shown on the collapsed card
+# description / highlights: shown when the card is expanded ("see more")
+# demo:       optional link to a live deployment
 
 - title: Pryjmak Buffet & Eventos
   featured: true
   icon: web
   status: complete
+  summary: >-
+    Full-stack system running a family buffet: a live-priced menu builder for customers and an
+    admin panel for quotes, events and finances.
   description: >-
-    Production web system for a family-run buffet. Customers build their event menu, see the
-    price update on every change and send the quote straight to the buffet's WhatsApp. The
-    owners run quotes, an event calendar, finances, dishes and packages from an admin panel.
+    Customers build their event menu, see the price update on every change and send the quote
+    straight to the buffet's WhatsApp. The owners run quotes, an event calendar, finances,
+    dishes and packages from their own panel.
   highlights:
     - Prices calculated only by the API, in pure rule classes covered by unit tests
     - Quotes store each dish's name and price at request time, so menu changes never rewrite history
     - JWT login, account lockout, per-IP rate limiting, token revocation and CSP in production
     - xUnit integration tests and Vitest; CI runs tests, lint and the Docker build on every push
     - One Docker image serves the React app and the API on Render; PostgreSQL on Neon with dev/prod branches
-  tags: [C#, ASP.NET Core 10, EF Core, React 19, TypeScript, Tailwind CSS, PostgreSQL, Docker, GitHub Actions]
+  tags: [C#, ASP.NET Core 10, React 19, TypeScript, PostgreSQL, EF Core, Tailwind CSS, Docker, GitHub Actions]
   repo: https://github.com/jpkerkhoff-dev/Sistema-Buffet
   demo: https://pryjmak-buffet.onrender.com/
 
 - title: Terminal Text Editor
   icon: terminal
   status: complete
+  summary: >-
+    A text editor in a single C file, with syntax highlighting, line numbers and scrolling.
   description: >-
-    Single-file text editor in C built on POSIX terminal APIs and ANSI escape sequences: C/C++
-    syntax highlighting, line numbers, status bar, vertical and horizontal scrolling, and file
-    open/save that restores the terminal cleanly on exit.
+    Built directly on POSIX terminal APIs and ANSI escape sequences, with no libraries. It runs
+    in the terminal's alternate screen and restores the terminal settings on exit.
+  highlights:
+    - C and C++ syntax highlighting by file extension
+    - Status bar with filename, modified indicator and line/column
+    - Vertical and horizontal scrolling; insert, split and join lines
+    - Opens and saves files, keeping their trailing-newline state
   tags: [C, POSIX, termios, ANSI escapes, Make]
   repo: https://github.com/jpkerkhoff-dev/Text_Editor
 
 - title: Snake Game
   icon: game
   status: complete
+  summary: >-
+    A terminal game in C, built on the screen and input code from the text editor.
   description: >-
-    Terminal game in C that reuses the screen and input handling from the text editor: move the
-    '@', collect five stars and escape through the door.
+    Move the '@' with the arrow keys, collect five stars and escape through the door. A small
+    single-file project to reuse what I learned writing the editor.
   tags: [C, terminal, game loop, Make]
   repo: https://github.com/jpkerkhoff-dev/Snake_Game
 
 - title: Custom UART Bootloader
   icon: chip
   status: in-progress
+  summary: >-
+    An STM32F4 bootloader that checks firmware with CRC-32 and recovers automatically when an image is corrupt.
   description: >-
-    Bare-metal bootloader on STM32F4 with CRC-32 validation, dual-bank flash, and automatic
-    fallback recovery on corrupt firmware.
+    Bare-metal bootloader with CRC-32 validation, dual-bank flash and automatic fallback to the
+    last good image when an update fails.
   tags: [STM32, C, bare-metal, UART]
