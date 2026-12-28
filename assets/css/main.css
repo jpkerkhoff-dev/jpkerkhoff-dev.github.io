@@ -126,10 +126,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.05em;
 }
 
-/* Swap avatar-placeholder for a real photo:
-   Replace <div class="avatar-placeholder"> with:
-   <img src="/assets/img/photo.jpg" alt="Your Name" class="avatar-img" />
-   and add this rule: */
+/* Profile photo (assets/images/DSC01342.jpg), cropped square around the face */
 .avatar-img {
   width: 100%;
   height: 100%;
