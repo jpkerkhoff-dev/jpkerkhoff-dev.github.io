@@ -1,34 +1,41 @@
-# Add or remove skill groups and items freely.
 # Each group renders as one card in the skills section.
 
-- group: firmware
+- group: backend
+  items:
+    - C# / ASP.NET Core Web API
+    - Entity Framework Core
+    - Identity + JWT auth
+    - REST API design
+    - PostgreSQL
+
+- group: frontend
+  items:
+    - React + TypeScript
+    - Vite
+    - Tailwind CSS
+    - TanStack Query
+    - React Router
+
+- group: quality
+  items:
+    - xUnit (unit + integration)
+    - Vitest
+    - Testable business rules
+    - App security (rate limit, CSP)
+    - Linting in CI
+
+- group: devops
+  items:
+    - Docker
+    - GitHub Actions CI
+    - Render deploys
+    - Neon (Postgres branches)
+    - Git / GitHub
+
+- group: low-level
   items:
     - C / C++
-    - FreeRTOS / Zephyr
-    - HAL & LL drivers
-    - GDB / OpenOCD
-    - Bare-metal init & linker scripts
-
-- group: hardware
-  items:
-    - KiCad (schematic + layout)
-    - PCB routing & DFM
-    - Oscilloscope & logic analyzer
-    - JTAG / SWD bring-up
-    - Signal integrity basics
-
-- group: protocols
-  items:
+    - POSIX terminal APIs
+    - Make / CMake
+    - STM32 / ESP32, FreeRTOS
     - SPI / I2C / UART
-    - USB Full-Speed / CAN
-    - LoRa / MQTT
-    - Modbus RTU
-    - USB PD (FUSB302)
-
-- group: toolchain
-  items:
-    - Git / GitHub Actions
-    - CMake / Make
-    - Docker (cross-compile)
-    - VS Code + Cortex-Debug
-    - Doxygen

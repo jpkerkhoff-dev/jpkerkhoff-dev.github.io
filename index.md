@@ -8,7 +8,7 @@ layout: default
   <section class="hero" id="about">
     <div class="hero-left">
       <div class="avatar-wrap">
-        <div class="avatar-placeholder">{{ site.author.name | split: ' ' | map: 'first' | join: '' | upcase | truncate: 2, '' }}</div>
+        <img src="{{ '/assets/images/DSC01342.jpg' | relative_url }}" alt="Photo of {{ site.author.name }}" class="avatar-img" width="120" height="120" />
       </div>
       <div class="hero-meta">
         <span class="meta-item">📍 {{ site.author.location }}</span>
@@ -16,15 +16,44 @@ layout: default
       </div>
     </div>
     <div class="hero-right">
-      <div class="hero-tag">embedded systems / hardware prototyping</div>
-      <h1>Building things<br><span>close to the metal.</span></h1>
-      <p class="hero-desc">Firmware engineer and hardware prototyper. I design circuits, write drivers, and bring embedded systems from idea to working silicon. I care about the full stack — schematic, PCB layout, bring-up, and firmware — so I can own a project end to end.</p>
+      <div class="hero-tag">full-stack developer / systems builder</div>
+      <h1>Complete systems,<br><span>from the database to the browser.</span></h1>
+      <p class="hero-desc">I build software end to end: REST APIs in C# and ASP.NET Core, interfaces in React and TypeScript, PostgreSQL data models, automated tests, and the Docker and CI pipeline that ships them. My latest project runs a real family business, from the customer's first quote to the owners' monthly finances.</p>
+      <p class="hero-desc">I started close to the metal, writing C for terminals and microcontrollers. That background shapes how I work on the web: I keep business rules explicit and testable, make the system secure by default, and want to understand what happens beneath every abstraction I use.</p>
       <div class="hero-badges">
-        <span class="badge">STM32</span>
-        <span class="badge">ESP32</span>
-        <span class="badge">KiCad</span>
-        <span class="badge">FreeRTOS</span>
-        <span class="badge">C / C++</span>
+        <span class="badge">C# / .NET</span>
+        <span class="badge">React</span>
+        <span class="badge">TypeScript</span>
+        <span class="badge">PostgreSQL</span>
+        <span class="badge">Docker</span>
+        <span class="badge">C</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="section" id="approach">
+    <div class="section-label">// how I build</div>
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="approach-num">01</div>
+        <h3>Rules live on the server</h3>
+        <p>The client sends choices and the API returns results. Business logic sits in plain classes with no database access, so it is easy to read and easy to test.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-num">02</div>
+        <h3>Data you can trust later</h3>
+        <p>Records that matter, such as a sent quote, are frozen when they are created. Changing the catalog tomorrow never rewrites what a customer saw yesterday.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-num">03</div>
+        <h3>Secure by default</h3>
+        <p>Every endpoint requires login unless explicitly opened, and a test fails if that list changes. Lockout, rate limiting, token revocation and CSP come standard.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-num">04</div>
+        <h3>Ship it as one piece</h3>
+        <p>One Docker image, CI on every push, and schema migrations that are reviewed against a separate database branch before they ever reach production.</p>
       </div>
     </div>
   </section>

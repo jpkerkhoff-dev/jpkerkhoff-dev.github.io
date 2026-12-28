@@ -1,5 +1,5 @@
-title: your_name.dev
-description: Embedded systems & hardware prototyping
+title: jpkerkhoff.dev
+description: Full-stack developer — C# / ASP.NET Core, React + TypeScript, PostgreSQL, Docker
 url: "https://jpkerkhoff-dev.github.io"
 baseurl: ""
 
@@ -23,6 +23,7 @@ plugins:
 
 # Exclude from build
 exclude:
+  - vendor
   - Gemfile
   - Gemfile.lock
   - README.md
